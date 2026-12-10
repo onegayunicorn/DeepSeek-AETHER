@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Gemma",
+      "hasCanvas": false,
+      "bodyTextLen": 557,
+      "bodyTextHash": "d668d1feede0e22173070cee762aa7cd963691c1cdd32fcaf2e4a3624ba84008",
+      "bodyTextPrefix": "Skip to composer Gemma Sovereign v4.5 New conversation Photonic ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Gemma",
+      "hasCanvas": false,
+      "bodyTextLen": 409,
+      "bodyTextHash": "4ba858d0a78514beaa7d12f4375d12af5efc1d5ac7cc79c7dfde340be04cf1d1",
+      "bodyTextPrefix": "Skip to composer Gemma Gemma A research-oriented chat exploring ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
