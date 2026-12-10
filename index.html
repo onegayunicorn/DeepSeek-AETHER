@@ -2,8 +2,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b1d">
-  <meta name="description" content="Review and import AETHER project repositories, check browser backends, and publish a unified snapshot to GitHub Pages.">
-  <title>DeepSeek AETHER Repository Integrator</title>
+  <meta name="description" content="Chat with an orchestrator API, manage agent profiles, test Termux and JIN bridges, and publish repositories.">
+  <title>AETHER Orchestrator Console</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101b1d'/%3E%3Cpath d='M32 8 56 52H8L32 8Zm0 15L22 43h20L32 23Z' fill='%23b9ef75' fill-rule='evenodd'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -85,13 +85,15 @@
         </div>
 
         <section class="source-import" aria-labelledby="sourceImportHeading">
-          <div class="source-import-head"><div><p class="eyebrow" data-i18n="github.sourcesKicker">SOURCE REPOSITORIES</p><h3 id="sourceImportHeading" data-i18n="github.sourcesTitle">Bring the project modules together</h3></div><span class="source-count" data-i18n="github.sourcesCount">4 repositories</span></div>
+          <div class="source-import-head"><div><p class="eyebrow" data-i18n="github.sourcesKicker">SOURCE REPOSITORIES</p><h3 id="sourceImportHeading" data-i18n="github.sourcesTitle">Bring the project modules together</h3></div><span class="source-count" data-i18n="github.sourcesCount">6 repositories</span></div>
           <p class="source-intro" data-i18n="github.sourcesBody">Scan each default branch, review its file list, then commit a namespaced snapshot into the target repository.</p>
           <div class="source-grid">
             <label class="source-choice"><input type="checkbox" data-source="ai-orchestration-deepseek-integration-onegayunicorn" checked=""><span>ai-orchestration-deepseek-integration-onegayunicorn</span></label>
             <label class="source-choice"><input type="checkbox" data-source="aether-ai-pipeline" checked=""><span>aether-ai-pipeline</span></label>
             <label class="source-choice"><input type="checkbox" data-source="autonomous-orchestrator" checked=""><span>autonomous-orchestrator</span></label>
             <label class="source-choice"><input type="checkbox" data-source="aether-userland-package" checked=""><span>aether-userland-package</span></label>
+            <label class="source-choice"><input type="checkbox" data-source="deepseek-v4-sovereign" checked=""><span>deepseek-v4-sovereign</span></label>
+            <label class="source-choice"><input type="checkbox" data-source="gemma-ai" checked=""><span>gemma-ai</span></label>
           </div>
           <div class="source-actions"><button class="button button-secondary" id="sourceScanBtn" type="button" disabled="" data-i18n="github.scanSources">Scan selected repositories</button><button class="button button-primary" id="sourceImportBtn" type="button" disabled="" data-i18n="github.importSources">Import files and commit</button></div>
           <p id="sourceSummary" class="source-summary" role="status" aria-live="polite">Connect first, then scan to build a reviewable file manifest.</p>
@@ -129,6 +131,22 @@
         <div class="section-head"><div><p class="eyebrow" data-i18n="operator.chatKicker">ORCHESTRATOR</p><h2 id="orchestratorHeading" data-i18n="operator.chatTitle">AI orchestrator chat</h2></div><span id="chatModeBadge" class="demo-tag" data-i18n="operator.demoMode">DEMO MODE</span></div>
         <p class="operator-intro" data-i18n="operator.chatIntro">Send a message to your configured orchestrator API. Without an endpoint, replies are clearly labelled as local demo output.</p>
         <form id="chatEndpointForm" class="operator-config"><label for="chatEndpoint" data-i18n="operator.chatEndpointLabel">Orchestrator API endpoint</label><div class="input-row"><input id="chatEndpoint" type="url" placeholder="https://your-service.example/api/chat" data-i18n-placeholder="operator.chatEndpointPlaceholder"><button class="button button-secondary" type="submit" data-i18n="operator.saveEndpoint">Use endpoint</button></div><small data-i18n="operator.endpointHelp">Expected JSON API: POST with a message field; response may contain content, answer, or response.</small></form>
+        <section class="model-workspace" aria-labelledby="modelWorkspaceHeading">
+          <div class="model-workspace-head"><div><p class="eyebrow" data-i18n="operator.modelsKicker">LOCAL MODEL WORKSPACE</p><h3 id="modelWorkspaceHeading" data-i18n="operator.modelsTitle">Bring a model to chat</h3></div><span id="modelConnectionBadge" class="demo-tag" data-i18n="operator.modelDisconnected">NOT CONNECTED</span></div>
+          <p class="model-note" data-i18n="operator.modelsIntro">Connect Ollama on your computer to download models and run private local chat. The service must allow browser CORS requests; some hosted previews also block localhost by Content Security Policy, which app code cannot override.</p>
+          <form id="modelConnectionForm" class="operator-config"><label for="modelHost" data-i18n="operator.modelHostLabel">Local model service URL</label><div class="input-row"><input id="modelHost" type="url" value="http://127.0.0.1:11434" data-i18n-placeholder="operator.modelHostPlaceholder" placeholder="http://127.0.0.1:11434"><button class="button button-secondary" type="submit" data-i18n="operator.connectModels">Connect and find models</button></div></form>
+          <div class="model-select-row"><label for="localModelSelect" data-i18n="operator.chooseModel">Model for chat</label><select id="localModelSelect" disabled=""><option value="" data-i18n="operator.noLocalModel">Connect a model service first</option></select><button class="button button-quiet" id="refreshModelsBtn" type="button" disabled="" data-i18n="operator.refreshModels">Refresh</button></div>
+          <div class="model-catalog-head"><h4 data-i18n="operator.downloadTitle">Download a starter model</h4><small data-i18n="operator.downloadHelp">Downloads run on the machine hosting Ollama, not inside this web page.</small></div>
+          <div id="modelCatalog" class="model-catalog" aria-live="polite"></div>
+          <p id="modelStatus" class="model-status" role="status" aria-live="polite" data-i18n="operator.modelReady">Connect a local service to list, download, or use models.</p>
+          <form id="modelUploadForm" class="model-upload-form"><label for="modelFile" data-i18n="operator.uploadLabel">Upload your own model file</label><div class="input-row"><input id="modelFile" type="file" accept=".gguf,.safetensors,.onnx,.bin,.pt,.pth,.model" aria-describedby="modelUploadHelp"><button class="button button-secondary" id="uploadModelBtn" type="submit" disabled="" data-i18n="operator.uploadModel">Upload to model gateway</button></div><small id="modelUploadHelp" data-i18n="operator.uploadHelp">Choose a compatible model file and connect a gateway that implements POST /api/models/import. The file is sent only to that service; Ollama does not accept raw model uploads through its chat API.</small></form>
+        </section>
+        <section class="platform-ai" aria-labelledby="platformAiHeading">
+          <div class="model-workspace-head"><div><p class="eyebrow" data-i18n="operator.platformAiKicker">MINIAPPS AI</p><h3 id="platformAiHeading" data-i18n="operator.platformAiTitle">Hosted models for chat</h3></div><span id="platformAiBadge" class="demo-tag" data-i18n="operator.platformAiChecking">CHECKING</span></div>
+          <p class="model-note" data-i18n="operator.platformAiIntro">Choose a hosted text model to chat without setting up a local server. Models marked Free for Pro may require an eligible account plan; usage and availability are controlled by Miniapps AI.</p>
+          <div class="model-select-row platform-model-row"><label for="platformModelSelect" data-i18n="operator.platformAiChoose">Miniapps AI model</label><select id="platformModelSelect" disabled=""><option value="" data-i18n="operator.platformAiLoading">Checking available models…</option></select><button class="button button-quiet" id="refreshPlatformModelsBtn" type="button" data-i18n="operator.platformAiRefresh">Refresh models</button></div>
+          <p id="platformAiStatus" class="model-status" role="status" aria-live="polite" data-i18n="operator.platformAiCheckingStatus">Checking which Miniapps AI chat models are available…</p>
+        </section>
         <div class="chat-transcript" id="chatTranscript" role="log" aria-live="polite" data-i18n-aria-label="operator.chatLogLabel" aria-label="Chat messages"></div>
         <form id="orchestratorChatForm" class="operator-chat-form"><label for="chatMessage" data-i18n="operator.messageLabel">Message</label><div class="input-row"><textarea id="chatMessage" rows="2" maxlength="4000" required="" data-i18n-placeholder="operator.messagePlaceholder" placeholder="Ask the orchestrator to help with a task…"></textarea><button class="button button-primary" id="sendChatBtn" type="submit" data-i18n="operator.send">Send</button></div></form>
         <p class="operator-status" id="chatStatus" role="status" aria-live="polite" data-i18n="operator.chatReady">Ready. Demo mode is active until an API endpoint is set.</p>

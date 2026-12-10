@@ -1,7 +1,7 @@
 {
-  "name": "AETHER GitHub Repository Integrator",
-  "short_name": "AETHER Repo",
-  "description": "Review and import AETHER source repositories, commit a unified snapshot, and publish with GitHub Pages.",
+  "name": "AETHER Orchestrator Console",
+  "short_name": "AETHER Console",
+  "description": "Download local Ollama models, connect inference, upload model files to a gateway, and chat privately.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

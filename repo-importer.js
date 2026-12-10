@@ -3,6 +3,8 @@ const SOURCES = [
   { owner: 'onegayunicorn', name: 'aether-ai-pipeline' },
   { owner: 'onegayunicorn', name: 'autonomous-orchestrator' },
   { owner: 'onegayunicorn', name: 'aether-userland-package' },
+  { owner: 'onegayunicorn', name: 'deepseek-v4-sovereign' },
+  { owner: 'onegayunicorn', name: 'gemma-ai' },
 ];
 const API = 'https://api.github.com';
 const ROOT = 'vendor/integrated-sources';
