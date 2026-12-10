@@ -8,7 +8,7 @@ const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 const state = { token: '', user: null, repo: null, branch: 'main', headSha: '', treeSha: '', installPrompt: null, busy: false };
 let sourceImporter = null;
 const apiBase = 'https://api.github.com';
-const releasePaths = ['index.html', 'styles.css', 'main.js', 'repo-importer.js', 'operator-console.js', 'manifest.webmanifest', 'sw.js', 'icon.svg', 'miniapp.i18n.json', 'locales/en.json'];
+const releasePaths = ['index.html', 'styles.css', 'main.js', 'repo-importer.js', 'operator-console.js', 'manifest.webmanifest', 'sw.js', 'icon.svg', 'miniapp.i18n.json', 'locales/en.json', 'README.md', 'termux-bridge.js'];
 const workflowPath = '.github/workflows/pages.yml';
 
 function setStatus(message, type = 'info') {

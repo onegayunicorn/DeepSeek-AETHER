@@ -1,5 +1,5 @@
-const CACHE_NAME = 'aether-release-console-v8';
-const CORE_FILES = ['./', './index.html', './styles.css', './main.js', './repo-importer.js', './operator-console.js', './manifest.webmanifest', './icon.svg', './miniapp.i18n.json', './locales/en.json'];
+const CACHE_NAME = 'aether-release-console-v9';
+const CORE_FILES = ['./', './index.html', './styles.css', './main.js', './repo-importer.js', './operator-console.js', './manifest.webmanifest', './icon.svg', './miniapp.i18n.json', './locales/en.json', './README.md', './termux-bridge.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

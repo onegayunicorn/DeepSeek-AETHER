@@ -245,6 +245,15 @@ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; 
 .bridge-status.is-connected { color: var(--success); }
 .bridge-status.is-error { color: var(--danger); }
 .bridge-status.is-loading { color: var(--accent); }
+.bridge-guide { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 0 15px; background: var(--surface); }
+.bridge-guide summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; color: var(--primary); font-size: 13px; font-weight: 800; }
+.bridge-guide summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.bridge-guide-content { padding: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.bridge-guide-content p { margin: 0 0 10px; }
+.bridge-guide-content ol { display: grid; gap: 11px; margin: 0 0 12px; padding-left: 22px; }
+.bridge-guide-content li { padding-left: 3px; }
+.bridge-guide-content code { display: block; margin-top: 5px; padding: 9px 10px; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bridge-guide-content .bridge-guide-warning { border-left: 3px solid var(--accent); padding-left: 10px; }
 .terminal-window { margin-top: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
 .terminal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding: 8px 12px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 0.11em; }
 .terminal-top .button { min-height: 34px; padding: 5px 10px; font-size: 11px; }
