@@ -186,9 +186,26 @@ function makeWorkflow() {
 async function readReleaseFiles() {
   const files = [];
   for (const path of releasePaths) {
-    const response = await fetch(new URL(path, document.baseURI), { cache: 'no-store' });
-    if (!response.ok) throw new Error(t('github.fileReadFailed', { path }));
-    files.push({ path, content: await response.text() });
+    const url = new URL(path, import.meta.url);
+    let response;
+    try {
+      response = await fetch(url, { cache: 'no-store' });
+    } catch (error) {
+      throw new Error(t('github.fileReadNetworkFailed', {
+        path,
+        reason: error instanceof Error && error.message ? error.message : t('github.networkUnavailable'),
+      }));
+    }
+    if (!response.ok) {
+      throw new Error(t('github.fileReadFailed', { path, status: response.status }));
+    }
+    let content;
+    try {
+      content = await response.text();
+    } catch {
+      throw new Error(t('github.fileReadBodyFailed', { path }));
+    }
+    files.push({ path, content });
   }
   files.push({ path: workflowPath, content: makeWorkflow() });
   files.push({ path: '.nojekyll', content: '' });

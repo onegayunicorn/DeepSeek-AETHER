@@ -1,7 +1,7 @@
 {
   "name": "AETHER Orchestrator Console",
   "short_name": "AETHER Console",
-  "description": "Download local Ollama models, connect inference, upload model files to a gateway, and chat privately.",
+  "description": "Chat with Miniapps AI Free for Pro or local Ollama models, manage agents, test bridges, and publish repositories.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
