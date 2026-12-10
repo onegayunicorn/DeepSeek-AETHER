@@ -59,7 +59,7 @@
     "tokenHelp": "Needs repository Contents access. Pages setup may also need Pages access; workflow file writes may require Actions or Workflows access.",
     "repoLabel": "Repository",
     "branchLabel": "Branch",
-    "repoHelp": "Pull reads the latest branch tree. Publish creates one commit containing this app, the PWA files and a Pages workflow.",
+    "repoHelp": "Pull reads the latest branch tree. Publish creates one commit with this app and an updated Pages workflow that checks out the live branch. Push it before rerunning a failed deployment.",
     "pullTitle": "Pull latest",
     "pullBody": "Check repository access and read the selected branch’s latest commit and file list.",
     "pull": "Pull repository",
