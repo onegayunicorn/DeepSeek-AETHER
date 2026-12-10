@@ -1,0 +1,18 @@
+{
+  "name": "AETHER GitHub Repository Integrator",
+  "short_name": "AETHER Repo",
+  "description": "Review and import AETHER source repositories, commit a unified snapshot, and publish with GitHub Pages.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b1d",
+  "theme_color": "#101b1d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

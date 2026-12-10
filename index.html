@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><link rel="preload" href="_miniapp/i18n/manifest.json" as="fetch" type="application/json" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b1d">
+  <meta name="description" content="Review and import AETHER project repositories, check browser backends, and publish a unified snapshot to GitHub Pages.">
+  <title>DeepSeek AETHER Repository Integrator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101b1d'/%3E%3Cpath d='M32 8 56 52H8L32 8Zm0 15L22 43h20L32 23Z' fill='%23b9ef75' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AETHER Release Console home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span><strong>AETHER</strong><small data-i18n="app.brandSub">GITHUB INTEGRATION CONSOLE</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="connection-pill"><span class="pulse"></span><span data-i18n="app.localOnly">LOCAL · PRIVATE</span></span>
+        <button class="icon-button" id="installBtn" type="button" hidden="" data-i18n="app.install">Install app</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="app.eyebrow">MODEL RUNTIME / RELEASE TOOLING</p>
+          <h1><span data-i18n="app.titleFirst">Know what runs.</span><br><em><span data-i18n="app.titleSecond">Ship what works.</span></em></h1>
+          <p class="hero-description" data-i18n="app.subtitle">Check browser backend support, import the AETHER project repositories into one reviewed GitHub snapshot, and publish with Pages.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-core">Ω</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Console sections">
+        <button class="tab active" type="button" data-tab="matrix" aria-selected="true"><span class="tab-index">01</span><span data-i18n="nav.matrix">Backend matrix</span></button>
+        <button class="tab" type="button" data-tab="github" aria-selected="false"><span class="tab-index">02</span><span data-i18n="nav.github">GitHub publish</span></button>
+      </nav>
+
+      <section class="panel" id="matrixPanel" aria-labelledby="matrixHeading">
+        <div class="section-head">
+          <div><p class="eyebrow" data-i18n="matrix.kicker">CAPABILITY REPORT</p><h2 id="matrixHeading" data-i18n="matrix.title">Backend Support Matrix</h2></div>
+          <button class="button button-quiet" id="refreshDetection" type="button"><span aria-hidden="true">↻</span> <span data-i18n="matrix.refresh">Recheck runtime</span></button>
+        </div>
+        <div class="table-wrap">
+          <table id="supportTable">
+            <thead><tr><th scope="col" data-i18n="matrix.backend">Backend</th><th scope="col">Test 1</th><th scope="col">Test 2</th><th scope="col">Test 3</th><th scope="col">Test 4</th><th scope="col" data-i18n="matrix.runtime">This browser</th></tr></thead>
+            <tbody>
+              <tr data-backend="cpu"><th scope="row">CPU</th><td data-supported="true"></td><td data-supported="true"></td><td data-supported="true"></td><td data-supported="true"></td><td class="runtime-cell"></td></tr>
+              <tr data-backend="webgpu"><th scope="row">WebGPU</th><td data-supported="true" data-note="true"></td><td data-supported="true" data-note="true"></td><td data-supported="true" data-note="true"></td><td data-supported="false" data-note="true"></td><td class="runtime-cell"></td></tr>
+              <tr data-backend="directml"><th scope="row">DirectML</th><td data-supported="true"></td><td data-supported="true"></td><td data-supported="false"></td><td data-supported="false"></td><td class="runtime-cell"></td></tr>
+              <tr data-backend="cuda"><th scope="row">CUDA</th><td data-supported="false"></td><td data-supported="false"></td><td data-supported="false"></td><td data-supported="false"></td><td class="runtime-cell"></td></tr>
+              <tr data-backend="coreml"><th scope="row">CoreML</th><td data-supported="false"></td><td data-supported="false"></td><td data-supported="false"></td><td data-supported="false"></td><td class="runtime-cell"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-foot">
+          <p class="legend"><span class="legend-check">✓</span> <span data-i18n="matrix.yes">Included in test profile</span><span class="legend-cross">×</span> <span data-i18n="matrix.no">Not in test profile</span></p>
+          <p class="footnote"><span class="note-mark">[1]</span> <span data-i18n="matrix.footnote">Experimental / may require a browser flag or experimental runtime.</span></p>
+        </div>
+        <aside class="notice" role="note"><span class="notice-icon" aria-hidden="true">i</span><p data-i18n="matrix.limit">Browser checks only confirm WebGPU and general CPU availability. CUDA, DirectML and CoreML require native or server-side checks; this page will not claim those are installed.</p></aside>
+        <div class="runtime-summary" id="runtimeSummary" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel github-panel" id="githubPanel" aria-labelledby="githubHeading" hidden="">
+        <div class="section-head">
+          <div><p class="eyebrow" data-i18n="github.kicker">REPOSITORY WORKFLOW</p><h2 id="githubHeading" data-i18n="github.title">Connect and publish</h2></div>
+          <span class="demo-tag" data-i18n="github.browserTag">BROWSER-BASED</span>
+        </div>
+        <div class="repo-card">
+          <div class="repo-ident"><span class="github-glyph" aria-hidden="true">GH</span><div><strong id="repoLabel">onegayunicorn/DeepSeek-AETHER</strong><span id="repoState">Not connected</span></div></div>
+          <a id="repoLink" class="text-link" href="https://github.com/onegayunicorn/DeepSeek-AETHER" target="_blank" rel="noreferrer" data-i18n="github.openRepo">Open repository ↗</a>
+        </div>
+
+        <div class="security-note"><strong data-i18n="github.securityTitle">Token safety</strong><p data-i18n="github.securityBody">Use a fine-grained personal access token scoped only to this repository. It is held in memory for this tab and is never saved by this app. Revoke it on GitHub when finished.</p></div>
+        <form id="connectForm" class="connect-form">
+          <label for="tokenInput" data-i18n="github.tokenLabel">Fine-grained GitHub token</label>
+          <div class="input-row"><input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" data-i18n-placeholder="github.tokenPlaceholder"><button class="button button-primary" id="connectBtn" type="submit">Connect</button></div>
+          <small data-i18n="github.tokenHelp">Needs repository Contents access. Pages setup may also need Pages access; workflow file writes may require Actions or Workflows access.</small>
+        </form>
+
+        <div class="repo-config">
+          <label for="repoInput" data-i18n="github.repoLabel">Repository</label>
+          <div class="repo-fields"><input id="repoInput" type="text" value="onegayunicorn/DeepSeek-AETHER" autocomplete="off" aria-describedby="branchHelp"><label class="branch-label" for="branchInput" data-i18n="github.branchLabel">Branch</label><input id="branchInput" type="text" value="main" autocomplete="off"></div>
+          <small id="branchHelp" data-i18n="github.repoHelp">Pull reads the latest branch tree. Publish creates one commit containing this app, the PWA files and a Pages workflow.</small>
+        </div>
+
+        <section class="source-import" aria-labelledby="sourceImportHeading">
+          <div class="source-import-head"><div><p class="eyebrow" data-i18n="github.sourcesKicker">SOURCE REPOSITORIES</p><h3 id="sourceImportHeading" data-i18n="github.sourcesTitle">Bring the project modules together</h3></div><span class="source-count" data-i18n="github.sourcesCount">4 repositories</span></div>
+          <p class="source-intro" data-i18n="github.sourcesBody">Scan each default branch, review its file list, then commit a namespaced snapshot into the target repository.</p>
+          <div class="source-grid">
+            <label class="source-choice"><input type="checkbox" data-source="ai-orchestration-deepseek-integration-onegayunicorn" checked=""><span>ai-orchestration-deepseek-integration-onegayunicorn</span></label>
+            <label class="source-choice"><input type="checkbox" data-source="aether-ai-pipeline" checked=""><span>aether-ai-pipeline</span></label>
+            <label class="source-choice"><input type="checkbox" data-source="autonomous-orchestrator" checked=""><span>autonomous-orchestrator</span></label>
+            <label class="source-choice"><input type="checkbox" data-source="aether-userland-package" checked=""><span>aether-userland-package</span></label>
+          </div>
+          <div class="source-actions"><button class="button button-secondary" id="sourceScanBtn" type="button" disabled="" data-i18n="github.scanSources">Scan selected repositories</button><button class="button button-primary" id="sourceImportBtn" type="button" disabled="" data-i18n="github.importSources">Import files and commit</button></div>
+          <p id="sourceSummary" class="source-summary" role="status" aria-live="polite">Connect first, then scan to build a reviewable file manifest.</p>
+          <div class="source-commit-result" id="sourceCommitResult" hidden=""><span data-i18n="github.importCommitLabel">Source import commit</span><a id="sourceCommitLink" href="#" target="_blank" rel="noreferrer" data-i18n="github.viewImportCommit">View import commit ↗</a></div>
+          <div class="source-manifest"><h4 data-i18n="github.manifestTitle">Files to import</h4><ul id="sourceFiles" class="file-list"></ul></div>
+          <section class="source-manifest source-skipped" id="sourceSkippedPanel" hidden=""><h4 data-i18n="github.skippedTitle">Items needing attention</h4><ul id="sourceSkipped" class="file-list"></ul></section>
+          <aside class="source-warning" role="note"><strong data-i18n="github.importSafetyTitle">Review before running anything</strong><p class="source-warning-copy"><span data-i18n="github.importSafetyBody">Files are copied under vendor/integrated-sources/repository-name/ with their paths preserved. Workflow files are included as source files, not activated. Files over 25 MB and Git submodules are listed as skipped; review imported scripts, licenses, and dependencies before using them.</span></p></aside>
+        </section>
+
+        <div class="workflow-grid">
+          <article class="workflow-step"><span class="step-number">01</span><h3 data-i18n="github.pullTitle">Pull latest</h3><p data-i18n="github.pullBody">Check repository access and read the selected branch’s latest commit and file list.</p><button class="button button-secondary" id="pullBtn" type="button" disabled="" data-i18n="github.pull">Pull repository</button></article>
+          <article class="workflow-step"><span class="step-number">02</span><h3 data-i18n="github.pushTitle">Commit &amp; push</h3><p data-i18n="github.pushBody">Publish the app files and deployment workflow as one auditable Git commit.</p><button class="button button-primary" id="pushBtn" type="button" disabled="" data-i18n="github.push">Commit and push</button></article>
+          <article class="workflow-step"><span class="step-number">03</span><h3 data-i18n="github.pagesTitle">GitHub Pages</h3><p data-i18n="github.pagesBody">Enable workflow-based Pages deployment. The pushed workflow builds and launches the site.</p><button class="button button-secondary" id="pagesBtn" type="button" disabled="" data-i18n="github.pages">Set up Pages</button></article>
+        </div>
+
+        <div class="file-inspector">
+          <section class="file-report" aria-labelledby="pendingFilesHeading">
+            <p class="eyebrow" data-i18n="github.pendingFilesKicker">PUBLISH REVIEW</p>
+            <h3 id="pendingFilesHeading" data-i18n="github.pendingFilesTitle">Files included in the next publish</h3>
+            <ul id="pendingFiles" class="file-list"></ul>
+          </section>
+          <section class="file-report" id="remoteFilesPanel" aria-labelledby="remoteFilesHeading" hidden="">
+            <p class="eyebrow" data-i18n="github.remoteFilesKicker">PULLED FROM GITHUB</p>
+            <h3 id="remoteFilesHeading" data-i18n="github.remoteFilesTitle">Latest files on the selected branch</h3>
+            <ul id="remoteFiles" class="file-list"></ul>
+          </section>
+        </div>
+
+        <div class="publish-status" id="publishStatus" role="status" aria-live="polite" hidden=""></div>
+        <div class="publish-result" id="publishResult" hidden=""><div><span class="result-label" data-i18n="github.siteLabel">Published site</span><a id="pagesLink" href="#" target="_blank" rel="noreferrer"></a></div><a id="commitLink" class="text-link" href="#" target="_blank" rel="noreferrer" data-i18n="github.commitLink">View commit ↗</a></div>
+        <p class="fine-print" data-i18n="github.finePrint">This static app uses GitHub’s REST API directly. It cannot run git commands on your device. Review repository permissions before approving a write.</p>
+      </section>
+
+      <section class="panel operator-panel" id="orchestratorPanel" aria-labelledby="orchestratorHeading" hidden="">
+        <div class="section-head"><div><p class="eyebrow" data-i18n="operator.chatKicker">ORCHESTRATOR</p><h2 id="orchestratorHeading" data-i18n="operator.chatTitle">AI orchestrator chat</h2></div><span id="chatModeBadge" class="demo-tag" data-i18n="operator.demoMode">DEMO MODE</span></div>
+        <p class="operator-intro" data-i18n="operator.chatIntro">Send a message to your configured orchestrator API. Without an endpoint, replies are clearly labelled as local demo output.</p>
+        <form id="chatEndpointForm" class="operator-config"><label for="chatEndpoint" data-i18n="operator.chatEndpointLabel">Orchestrator API endpoint</label><div class="input-row"><input id="chatEndpoint" type="url" placeholder="https://your-service.example/api/chat" data-i18n-placeholder="operator.chatEndpointPlaceholder"><button class="button button-secondary" type="submit" data-i18n="operator.saveEndpoint">Use endpoint</button></div><small data-i18n="operator.endpointHelp">Expected JSON API: POST with a message field; response may contain content, answer, or response.</small></form>
+        <div class="chat-transcript" id="chatTranscript" role="log" aria-live="polite" data-i18n-aria-label="operator.chatLogLabel" aria-label="Chat messages"></div>
+        <form id="orchestratorChatForm" class="operator-chat-form"><label for="chatMessage" data-i18n="operator.messageLabel">Message</label><div class="input-row"><textarea id="chatMessage" rows="2" maxlength="4000" required="" data-i18n-placeholder="operator.messagePlaceholder" placeholder="Ask the orchestrator to help with a task…"></textarea><button class="button button-primary" id="sendChatBtn" type="submit" data-i18n="operator.send">Send</button></div></form>
+        <p class="operator-status" id="chatStatus" role="status" aria-live="polite" data-i18n="operator.chatReady">Ready. Demo mode is active until an API endpoint is set.</p>
+      </section>
+
+      <section class="panel operator-panel" id="agentsPanel" aria-labelledby="agentsHeading" hidden="">
+        <div class="section-head"><div><p class="eyebrow" data-i18n="operator.agentsKicker">AGENT WORKSPACE</p><h2 id="agentsHeading" data-i18n="operator.agentsTitle">Create and run agents</h2></div><span class="demo-tag" data-i18n="operator.browserManaged">BROWSER-MANAGED</span></div>
+        <p class="operator-intro" data-i18n="operator.agentsIntro">Create agent profiles and track their local status. This page does not launch background processes on your device.</p>
+        <form id="agentCreateForm" class="agent-create-form">
+          <div class="agent-form-grid"><div><label for="agentName" data-i18n="operator.agentName">Agent name</label><input id="agentName" maxlength="48" required="" data-i18n-placeholder="operator.agentNamePlaceholder" placeholder="Research assistant"></div><div><label for="agentRole" data-i18n="operator.agentRole">Role or goal</label><input id="agentRole" maxlength="120" required="" data-i18n-placeholder="operator.agentRolePlaceholder" placeholder="Summarize repository changes"></div></div>
+          <label for="agentSkills" data-i18n="operator.agentSkills">Skills (comma-separated)</label><input id="agentSkills" maxlength="240" data-i18n-placeholder="operator.agentSkillsPlaceholder" placeholder="research, summarization">
+          <button class="button button-primary" type="submit" data-i18n="operator.createAgent">Create agent</button>
+        </form>
+        <div class="agent-list-head"><h3 data-i18n="operator.runningAgents">Agent roster</h3><span id="agentCount" class="source-count">0</span></div>
+        <p id="agentEmpty" class="empty-state" data-i18n="operator.agentsEmpty">No agents yet. Create one to start your roster.</p>
+        <ul id="agentList" class="agent-list" aria-live="polite"></ul>
+        <p class="operator-status" id="agentStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel operator-panel" id="terminalPanel" aria-labelledby="terminalHeading" hidden="">
+        <div class="section-head"><div><p class="eyebrow" data-i18n="operator.terminalKicker">LOCAL TOOLS &amp; BRIDGES</p><h2 id="terminalHeading" data-i18n="operator.terminalTitle">Browser terminal</h2></div><span class="demo-tag" data-i18n="operator.safeShell">SAFE BROWSER SHELL</span></div>
+        <aside class="notice terminal-notice" role="note"><span class="notice-icon" aria-hidden="true">i</span><p data-i18n="operator.terminalNotice">This is a safe in-browser command palette, not a system shell. It cannot run arbitrary commands or access the device kernel. Connect a companion bridge for device operations.</p></aside>
+        <div class="bridge-grid">
+          <form class="bridge-card" id="termuxForm" data-bridge="termux"><p class="eyebrow" data-i18n="operator.termuxKicker">ANDROID COMPANION</p><h3 data-i18n="operator.termuxTitle">Termux bridge</h3><label for="termuxUrl" data-i18n="operator.bridgeUrl">Bridge base URL</label><input id="termuxUrl" type="url" placeholder="http://127.0.0.1:8787" data-i18n-placeholder="operator.termuxPlaceholder"><label for="termuxHealth" data-i18n="operator.healthPath">Health-check path</label><input id="termuxHealth" type="text" value="/health"><button class="button button-secondary" type="submit" data-i18n="operator.testConnection">Test connection</button><p class="bridge-status" id="termuxStatus" role="status" aria-live="polite" data-i18n="operator.notConfigured">Not configured</p></form>
+          <form class="bridge-card" id="jinForm" data-bridge="jin"><p class="eyebrow" data-i18n="operator.jinKicker">OPTIONAL SERVICE</p><h3 data-i18n="operator.jinTitle">JIN bridge</h3><label for="jinUrl" data-i18n="operator.bridgeUrl">Bridge base URL</label><input id="jinUrl" type="url" placeholder="http://127.0.0.1:8790" data-i18n-placeholder="operator.jinPlaceholder"><label for="jinHealth" data-i18n="operator.healthPath">Health-check path</label><input id="jinHealth" type="text" value="/health"><button class="button button-secondary" type="submit" data-i18n="operator.testConnection">Test connection</button><p class="bridge-status" id="jinStatus" role="status" aria-live="polite" data-i18n="operator.notConfigured">Not configured</p></form>
+        </div>
+        <div class="terminal-window"><div class="terminal-top"><span data-i18n="operator.terminalLabel">AETHER WEB TERMINAL</span><button class="button button-quiet" id="clearTerminal" type="button" data-i18n="operator.clearTerminal">Clear</button></div><div id="terminalOutput" class="terminal-output" role="log" aria-live="polite"></div><form id="terminalForm" class="terminal-form"><label class="sr-only" for="terminalInput" data-i18n="operator.commandLabel">Command</label><span aria-hidden="true">›</span><input id="terminalInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="operator.commandPlaceholder" placeholder="Type help and press Enter"><button class="button button-primary" type="submit" data-i18n="operator.runCommand">Run</button></form></div>
+      </section>
+
+      <section class="bottom-strip"><div><span class="strip-dot"></span><span data-i18n="app.offlineReady">Offline-ready after first visit</span></div><span data-i18n="app.version">AETHER / MATRIX 01</span></section>
+    </main>
+    <nav class="bottom-nav" data-i18n-aria-label="nav.label" aria-label="Main navigation">
+      <button type="button" data-workspace="matrix" aria-current="page"><span class="nav-symbol" aria-hidden="true">▦</span><span data-i18n="nav.matrixShort">Matrix</span></button>
+      <button type="button" data-workspace="github"><span class="nav-symbol" aria-hidden="true">↥</span><span data-i18n="nav.githubShort">GitHub</span></button>
+      <button type="button" data-workspace="orchestrator"><span class="nav-symbol" aria-hidden="true">◉</span><span data-i18n="nav.chatShort">Chat</span></button>
+      <button type="button" data-workspace="agents"><span class="nav-symbol" aria-hidden="true">◎</span><span data-i18n="nav.agentsShort">Agents</span></button>
+      <button type="button" data-workspace="terminal"><span class="nav-symbol" aria-hidden="true">⌘</span><span data-i18n="nav.terminalShort">Terminal</span></button>
+    </nav>
+    <footer><span data-i18n="app.footer">A measured readout, not a hardware guarantee.</span><span>© AETHER Ω</span></footer>
+  </div>
+  
+<script>
+(function() {
+  'use strict';
+
+  // Prevent double-initialization
+  if (window.__miniappPreviewInstrumented) return;
+  window.__miniappPreviewInstrumented = true;
+
+  var MAX_MESSAGE_LENGTH = 2000;
+  var MAX_MESSAGES_PER_ENTRY = 10;
+  var MAX_BUFFER_ENTRIES = 500;
+
+  function generateSessionId() {
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        var hex = '';
+        for (var i = 0; i < bytes.length; i++) {
+          var h = bytes[i].toString(16);
+          if (h.length === 1) h = '0' + h;
+          hex += h;
+        }
+        return hex;
+      }
+    } catch (e) {}
+    return String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+  }
+
+  var sessionId = generateSessionId();
+  var seq = 0;
+  var buffer = [];
+  // Set when signalReady() fires; null until then. Ships in the backlog
+  // snapshot so the builder can tell a booted app from a dead shell.
+  var readyAt = null;
+
+  // Boot snapshot computed at backlog-request time: visible text volume and
+  // interactive element count are the hardened boot criteria (an app with a
+  // silent console but ~0 text and 0 interactive elements is a broken shell).
+  function computeSnapshot() {
+    try {
+      return {
+        bodyTextChars: (document.body ? document.body.innerText.trim().length : 0),
+        interactiveCount: document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]').length,
+        readyAt: readyAt
+      };
+    } catch (e) {
+      return { bodyTextChars: 0, interactiveCount: 0, readyAt: readyAt };
+    }
+  }
+
+  function clampBuffer() {
+    if (buffer.length > MAX_BUFFER_ENTRIES) {
+      buffer.splice(0, buffer.length - MAX_BUFFER_ENTRIES);
+    }
+  }
+
+  // Helper to safely stringify and truncate messages
+  function safeStringify(val) {
+    if (val === null) return 'null';
+    if (val === undefined) return 'undefined';
+    if (typeof val === 'string') {
+      return val.length > MAX_MESSAGE_LENGTH
+        ? val.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : val;
+    }
+    if (typeof val === 'number' || typeof val === 'boolean') {
+      return String(val);
+    }
+    if (val instanceof Error) {
+      return val.stack || val.message || String(val);
+    }
+    try {
+      var str = JSON.stringify(val, null, 2);
+      return str.length > MAX_MESSAGE_LENGTH
+        ? str.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : str;
+    } catch (e) {
+      try {
+        return String(val);
+      } catch (e2) {
+        return '[Unserializable]';
+      }
+    }
+  }
+
+  function postToParent(payload, targetOrigin) {
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage(payload, targetOrigin || '*');
+    } catch (e) {
+      // Silently ignore postMessage errors
+    }
+  }
+
+  function record(level, messages, meta) {
+    seq += 1;
+    var entry = {
+      type: 'miniapp-console',
+      sessionId: sessionId,
+      seq: seq,
+      level: level,
+      messages: messages,
+      ts: Date.now()
+    };
+    if (meta && typeof meta === 'object') {
+      entry.meta = meta;
+    }
+    buffer.push(entry);
+    clampBuffer();
+    postToParent(entry, '*');
+  }
+
+  function recordArgs(level, args, meta) {
+    var messages = [];
+    var len = Math.min(args.length, MAX_MESSAGES_PER_ENTRY);
+    for (var i = 0; i < len; i++) {
+      messages.push(safeStringify(args[i]));
+    }
+    if (args.length > MAX_MESSAGES_PER_ENTRY) {
+      messages.push('... and ' + (args.length - MAX_MESSAGES_PER_ENTRY) + ' more');
+    }
+    record(level, messages, meta);
+  }
+
+  // Save original console methods
+  var origLog = console.log;
+  var origWarn = console.warn;
+  var origError = console.error;
+
+  // Override console methods
+  console.log = function() {
+    recordArgs('log', arguments);
+    return origLog.apply(console, arguments);
+  };
+
+  console.warn = function() {
+    recordArgs('warn', arguments);
+    return origWarn.apply(console, arguments);
+  };
+
+  console.error = function() {
+    recordArgs('error', arguments);
+    return origError.apply(console, arguments);
+  };
+
+  function formatResourceTarget(target) {
+    try {
+      if (!target) return null;
+      var tag = (target.tagName || '').toString().toLowerCase();
+      var url = '';
+      if (tag === 'script') url = target.src || '';
+      else if (tag === 'link') url = target.href || '';
+      else if (tag === 'img') url = target.src || '';
+      else if (tag === 'audio' || tag === 'video') url = target.src || '';
+      else url = target.src || target.href || '';
+      return { tag: tag || 'unknown', url: url || '' };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function onCaptureError(event) {
+    try {
+      // Resource load errors: event.target is the element that failed to load.
+      if (event && event.target && event.target !== window) {
+        var info = formatResourceTarget(event.target);
+        if (info) {
+          record(
+            'error',
+            ['Resource failed to load: ' + info.tag + ' ' + info.url],
+            { kind: 'resource-error', tag: info.tag, url: info.url }
+          );
+          return;
+        }
+      }
+
+      // Some browsers also deliver ErrorEvent objects here.
+      if (event && typeof event.message === 'string') {
+        var message = event.message || 'Unknown error';
+        var source = event.filename || '';
+        var line = event.lineno || 0;
+        var col = event.colno || 0;
+        var stack = event.error && event.error.stack ? event.error.stack : '';
+
+        var errorMsg = message;
+        if (source) {
+          errorMsg += ' at ' + source;
+          if (line) {
+            errorMsg += ':' + line;
+            if (col) errorMsg += ':' + col;
+          }
+        }
+        if (stack && errorMsg.indexOf(stack) === -1) {
+          errorMsg += '\n' + stack;
+        }
+
+        record('error', [errorMsg], {
+          kind: 'js-error-event',
+          filename: source,
+          lineno: line,
+          colno: col
+        });
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  // Capture resource load errors (and some JS errors) in capture phase.
+  window.addEventListener('error', onCaptureError, true);
+
+  // Capture unhandled promise rejections
+  window.addEventListener('unhandledrejection', function(event) {
+    var reason = event.reason;
+    var message = 'Unhandled Promise Rejection: ';
+
+    if (reason instanceof Error) {
+      message += reason.stack || reason.message || String(reason);
+    } else {
+      message += safeStringify(reason);
+    }
+
+    record('error', [message], { kind: 'unhandledrejection' });
+  });
+
+  // Capture CSP violations when supported (JS-only)
+  try {
+    document.addEventListener('securitypolicyviolation', function(event) {
+      try {
+        var violated = event.violatedDirective || event.effectiveDirective || '';
+        var blocked = event.blockedURI || '';
+        var srcFile = event.sourceFile || '';
+        var line = event.lineNumber || 0;
+        var col = event.columnNumber || 0;
+        var sample = event.sample || '';
+        var msg = 'CSP Violation: ' + violated;
+        if (blocked) msg += ' blocked=' + blocked;
+        if (srcFile) {
+          msg += ' at ' + srcFile;
+          if (line) {
+            msg += ':' + line;
+            if (col) msg += ':' + col;
+          }
+        }
+        if (sample) msg += ' sample=' + sample;
+
+        record('error', [msg], {
+          kind: 'csp-violation',
+          violatedDirective: violated,
+          blockedURI: blocked,
+          sourceFile: srcFile,
+          lineNumber: line,
+          columnNumber: col,
+          disposition: event.disposition || ''
+        });
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  // Worker / SharedWorker error capture (best-effort)
+  function attachWorkerListeners(workerLike, scriptUrl, workerKind) {
+    if (!workerLike || !workerLike.addEventListener) return;
+    try {
+      workerLike.addEventListener('error', function(ev) {
+        try {
+          var msg = ev && ev.message ? String(ev.message) : 'Worker error';
+          var file = ev && ev.filename ? String(ev.filename) : '';
+          var line = ev && ev.lineno ? Number(ev.lineno) : 0;
+          var col = ev && ev.colno ? Number(ev.colno) : 0;
+          var stack = ev && ev.error && ev.error.stack ? String(ev.error.stack) : '';
+
+          var combined = msg;
+          if (file) {
+            combined += ' at ' + file;
+            if (line) {
+              combined += ':' + line;
+              if (col) combined += ':' + col;
+            }
+          }
+          if (stack && combined.indexOf(stack) === -1) {
+            combined += '\n' + stack;
+          }
+
+          record('error', [combined], {
+            kind: 'worker-error',
+            workerKind: workerKind,
+            scriptUrl: scriptUrl || ''
+          });
+        } catch (e) {}
+      });
+
+      workerLike.addEventListener('messageerror', function() {
+        record('error', ['Worker messageerror'], {
+          kind: 'worker-messageerror',
+          workerKind: workerKind,
+          scriptUrl: scriptUrl || ''
+        });
+      });
+    } catch (e) {}
+  }
+
+  var patchedWorkers = { worker: false, sharedworker: false };
+
+  function patchWorkerConstructor(name) {
+    try {
+      if (name === 'Worker' && patchedWorkers.worker) return;
+      if (name === 'SharedWorker' && patchedWorkers.sharedworker) return;
+
+      var Original = window[name];
+      if (typeof Original !== 'function') return;
+
+      function Patched(scriptURL, options) {
+        var instance = new Original(scriptURL, options);
+        try {
+          if (name === 'SharedWorker') {
+            attachWorkerListeners(instance, scriptURL, 'sharedworker');
+            if (instance.port) {
+              attachWorkerListeners(instance.port, scriptURL, 'sharedworker-port');
+            }
+          } else {
+            attachWorkerListeners(instance, scriptURL, 'worker');
+          }
+        } catch (e) {}
+        return instance;
+      }
+
+      Patched.prototype = Original.prototype;
+      try {
+        Object.setPrototypeOf(Patched, Original);
+      } catch (e) {}
+
+      window[name] = Patched;
+
+      if (name === 'Worker') patchedWorkers.worker = true;
+      if (name === 'SharedWorker') patchedWorkers.sharedworker = true;
+    } catch (e) {}
+  }
+
+  patchWorkerConstructor('Worker');
+  patchWorkerConstructor('SharedWorker');
+
+  // Handle screenshot requests from parent
+  var html2canvasPromise = null;
+
+  function ensureHtml2Canvas() {
+    if (typeof html2canvas === 'function') {
+      return Promise.resolve(html2canvas);
+    }
+    if (html2canvasPromise) return html2canvasPromise;
+
+    html2canvasPromise = new Promise(function(resolve, reject) {
+      try {
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        script.async = true;
+        script.onload = function() {
+          if (typeof html2canvas === 'function') {
+            resolve(html2canvas);
+          } else {
+            reject(new Error('html2canvas loaded but not available'));
+          }
+        };
+        script.onerror = function() {
+          reject(new Error('Failed to load html2canvas'));
+        };
+        (document.head || document.documentElement || document.body).appendChild(script);
+      } catch (e) {
+        reject(e);
+      }
+    });
+
+    return html2canvasPromise;
+  }
+
+  window.addEventListener('message', function(event) {
+    // Only respond to parent window
+    if (event.source !== window.parent) return;
+
+    if (event.data && event.data.type === 'miniapp-parent-request-backlog') {
+      try {
+        postToParent({
+          type: 'miniapp-console-backlog',
+          sessionId: sessionId,
+          lastSeq: seq,
+          entries: buffer.slice(0),
+          snapshot: computeSnapshot(),
+          ts: Date.now()
+        }, event.origin || '*');
+      } catch (e) {}
+      return;
+    }
+
+    if (!event.data || event.data.type !== 'request-miniapp-screenshot') return;
+
+    // Check if html2canvas is available
+    // Capture screenshot
+    ensureHtml2Canvas()
+      .then(function() {
+        return html2canvas(document.body, {
+          useCORS: true,
+          allowTaint: true,
+          scale: window.devicePixelRatio || 1,
+          logging: false,
+          backgroundColor: null
+        });
+      })
+      .then(function(canvas) {
+        var dataUrl = canvas.toDataURL('image/png');
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot',
+            imageDataUrl: dataUrl,
+            ts: Date.now()
+          }, event.origin || '*');
+        } catch (e) {
+          try {
+            event.source.postMessage({
+              type: 'miniapp-screenshot-error',
+              error: 'Failed to send screenshot: ' + String(e)
+            }, event.origin || '*');
+          } catch (e2) {}
+        }
+      })
+      .catch(function(err) {
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot-error',
+            error: String(err)
+          }, event.origin || '*');
+        } catch (e) {}
+      });
+  });
+
+  // Signal that the preview is ready
+  function signalReady() {
+    try {
+      readyAt = Math.round(performance.now());
+    } catch (e) {}
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage({
+        type: 'miniapp-preview-ready',
+        sessionId: sessionId,
+        ts: Date.now()
+      }, '*');
+    } catch (e) {}
+  }
+
+  // Signal ready on DOMContentLoaded or immediately if already loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', signalReady);
+  } else {
+    // DOM already loaded, signal ready after a small delay to ensure scripts have run
+    setTimeout(signalReady, 100);
+  }
+})();
+</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script type="module" src="main.js"></script>
+
+</body></html>
